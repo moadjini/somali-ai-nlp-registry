@@ -4,7 +4,7 @@ A registry of publicly documented artificial intelligence (AI) and natural langu
 
 The registry is an **index**. It records metadata about each resource and links to the original source. It does **not** host or redistribute any third-party dataset, corpus, audio, or model.
 
-**Current snapshot:** 26 October 2026. It contains 35 Somali-focused resources, 14 large multilingual resources with Somali components, and a watchlist of 10 items that are documented but not counted. The registry is **not comprehensive** (see [Limitations](#limitations)).
+**Latest metadata refresh:** 30 December 2026. It retains 35 Somali-focused entries and 14 multilingual entries, and tracks 31 uncounted watchlist items (10 previous entries plus 8 initial December leads and 13 additional supplemental candidates pending author eligibility review). The **paper’s historical snapshot remains 26 October 2026 (35 / 14 / 10)**, pinned to [commit `f6f21fc`](https://github.com/moadjini/somali-ai-nlp-registry/tree/f6f21fc29af880f8f99e32a1fa3eb3ff26677c95). December metadata changes do not revise those historical counts. The metadata recheck is accompanied by a documented, bounded supplemental search (64 query strings; 599 returned record occurrences) and actual endpoint retrieval tests. Historical counts remain unchanged.
 
 ## Contents
 
@@ -27,9 +27,13 @@ The registry is an **index**. It records metadata about each resource and links 
 
 | Path | Contents |
 |---|---|
-| [`data/somali_resources_2026-10-26.csv`](data/somali_resources_2026-10-26.csv) | The 35 Somali-focused resources, one per row (Appendix A of the accompanying paper) |
-| [`data/multilingual_resources_2026-10-26.csv`](data/multilingual_resources_2026-10-26.csv) | 14 large multilingual benchmarks, corpora, and models with Somali components (not counted) |
-| [`data/watchlist_2026-10-26.csv`](data/watchlist_2026-10-26.csv) | Items that are documented but not counted, each with the reason |
+| [`data/somali_resources_2026-12-30.csv`](data/somali_resources_2026-12-30.csv) | Refreshed metadata for the 35 Somali-focused entries in the October paper |
+| [`data/multilingual_resources_2026-12-30.csv`](data/multilingual_resources_2026-12-30.csv) | 14 large multilingual benchmarks, corpora, and models with Somali components (not counted) |
+| [`data/watchlist_2026-12-30.csv`](data/watchlist_2026-12-30.csv) | Prior watchlist plus evidence-backed December candidates, each with the reason not counted |
+| October 2026 data: [focused](data/somali_resources_2026-10-26.csv), [multilingual](data/multilingual_resources_2026-10-26.csv), [watchlist](data/watchlist_2026-10-26.csv) | Original files preserved byte-for-byte; use them to reproduce the paper |
+| [`notes/verification-2026-12-30.md`](notes/verification-2026-12-30.md) | Row-level source evidence and change log for the December refresh |
+| [`notes/link-report-2026-12-30.md`](notes/link-report-2026-12-30.md) | Automated URL response report (does not establish actual data access) |
+| [Supplemental search and retrieval evidence](notes/supplement-2026-12-30/summary.md) | Exact queries, screening decisions, candidate records and actual endpoint tests |
 | [`scripts/check_links.py`](scripts/check_links.py) | Validates the CSV files and, optionally, checks that their URLs respond |
 | [`notes/initial-verification-2026-10.md`](notes/initial-verification-2026-10.md) | Historical verification checklist from 7 October 2026 (superseded) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to propose resources, report problems, and submit changes |
@@ -40,14 +44,14 @@ The registry is an **index**. It records metadata about each resource and links 
 
 ## Quick start
 
-Download [`data/somali_resources_2026-10-26.csv`](data/somali_resources_2026-10-26.csv). It is UTF-8 encoded, comma-separated, with one header row. In Excel, use *Data > From Text/CSV* and choose UTF-8, so that characters such as "ü" and "ý" display correctly.
+Download [`data/somali_resources_2026-12-30.csv`](data/somali_resources_2026-12-30.csv). It is UTF-8 encoded, comma-separated, with one header row. In Excel, use *Data > From Text/CSV* and choose UTF-8, so that characters such as "ü" and "ý" display correctly.
 
 With Python's standard library:
 
 ```python
 import csv
 
-with open("data/somali_resources_2026-10-26.csv", encoding="utf-8", newline="") as f:
+with open("data/somali_resources_2026-12-30.csv", encoding="utf-8", newline="") as f:
     rows = list(csv.DictReader(f))
 
 open_speech = [r["resource_name"] for r in rows
@@ -60,31 +64,31 @@ With pandas:
 ```python
 import pandas as pd
 
-df = pd.read_csv("data/somali_resources_2026-10-26.csv")
+df = pd.read_csv("data/somali_resources_2026-12-30.csv")
 print(df.groupby(["category", "access_status"]).size())
 ```
 
 ## Coverage
 
-Somali-focused resources by category and documented access status, as of 26 October 2026. The table matches Figure 1 of the accompanying paper.
+Somali-focused entries by category and documented access status in the December refresh. Partial access refers to the documented public artifact or subset, not necessarily a full study corpus; individual fields and caveats explain uncertainty. The October paper’s Figure 1 instead used the historical counts of 13 open, 7 on request/licensed, 12 not released and 3 not documented.
 
 <!-- category-counts:start -->
 | Category | Resources | Open | On request or licensed | Not released | Not documented |
 |---|---|---|---|---|---|
-| Speech recognition | 11 | 3 | 3 | 5 | 0 |
+| Speech recognition | 11 | 3 | 4 | 4 | 0 |
 | Text corpora | 6 | 4 | 2 | 0 | 0 |
-| Machine translation | 5 | 2 | 1 | 2 | 0 |
-| Sentiment and text classification | 3 | 0 | 0 | 2 | 1 |
-| Pretrained language models | 2 | 1 | 0 | 1 | 0 |
+| Machine translation | 5 | 3 | 1 | 1 | 0 |
+| Sentiment and text classification | 3 | 0 | 1 | 1 | 1 |
+| Pretrained language models | 2 | 2 | 0 | 0 | 0 |
 | Text-to-speech | 2 | 1 | 0 | 1 | 0 |
 | Dialect identification | 2 | 0 | 1 | 1 | 0 |
 | Information retrieval | 2 | 1 | 0 | 0 | 1 |
 | Lemmatization | 1 | 0 | 0 | 0 | 1 |
 | LLM evaluation | 1 | 1 | 0 | 0 | 0 |
-| Total | 35 | 13 | 7 | 12 | 3 |
+| Total | 35 | 15 | 9 | 8 | 3 |
 <!-- category-counts:end -->
 
-No optical character recognition (OCR) resource or conversational AI system met the inclusion criteria within the search scope. Several are described on project pages without data, method, or evaluation; they are listed in the watchlist. A zero means "not identified within this search scope", not that no such resource exists.
+Within the October historical search, no optical character recognition (OCR) resource or conversational AI system met the inclusion criteria. Several are described on project pages without data, method, or evaluation; they are listed in the watchlist. A zero means "not identified within this search scope", not that no such resource exists. Candidate additions remain uncounted in the December refresh.
 
 The multilingual file adds shared benchmarks that cover Somali, including FLORES-200 (translation), Belebele (reading comprehension), SIB-200 and MasakhaNEWS (topic classification), XL-Sum (summarization), AfriHate (hate speech), and FLEURS (speech recognition).
 
@@ -104,23 +108,25 @@ The following counting rules apply:
 
 ## Research methodology
 
-The inventory comes from a scoping survey carried out by a single researcher. It was not a systematic review.
+The historical inventory comes from a scoping survey, not a systematic review. Muad conducted the initial search; Sayidali Ahmed Macow screened all existing registry entries and both authors agreed on inclusion. This was consensus screening, not an independently blinded dual-screening design; no inter-reviewer statistic was recorded.
 
 - **Main search (1 September to 7 October 2026).** Six sources were searched: arXiv, Google Scholar, the ACL Anthology, Hugging Face (datasets and models), GitHub, and the websites of Somalia-based university research groups. Twelve English search strings combined "Somali" with one of: NLP; natural language processing; corpus; dataset; speech recognition; ASR; machine translation; sentiment analysis; text classification; OCR; text-to-speech; chatbot.
 - **Targeted lookup (7 October 2026),** made while checking references.
 - **Speech follow-up (10 October 2026),** a targeted search on Somali speech data.
 - **Somali-language pilot (10 October 2026),** using Somali queries for OCR, text-to-speech, and chatbots. Arabic was not searched.
-- **Final update (26 October 2026).** Every entry was re-checked against its primary source, figures and access status were updated, major multilingual benchmarks were checked for Somali components, and Somali-focused resources found during the check were added. This re-verification was carried out with the assistance of an AI tool (Claude, Anthropic), as disclosed in the paper.
+- **Final update (26 October 2026).** Available primary sources and major multilingual benchmarks were checked; source documentation and access status were recorded where available. The extent of the original individual checks is not comprehensively logged.
 
-The `discovery_phase` column records the phase in which each item was found. Search results screened at each step were not logged, so no screening flow diagram is available.
+- **Metadata refresh (30 December 2026).** All 59 previous entries were rechecked against available primary-source records, with AI-assisted literature and evidence checks. The [row-level verification notes](notes/verification-2026-12-30.md) distinguish verified information, partial checks, and unavailable sources. This did not reproduce model results or constitute human screening. A subsequent documented Somali, Arabic and neglected-task search used 64 exact query strings and triaged 599 returned occurrences. The [supplemental ledgers](notes/supplement-2026-12-30/summary.md) record query strings, decisions, primary-source checks, 13 additional candidates, and actual tests on selected public artifact endpoints. Candidates remain uncounted pending author eligibility review. Earlier October files remain unchanged.
+
+The `discovery_phase` column records the phase in which each item was found. Original October search-result counts were not retained; the separate December supplement logs actual returned search records rather than inventing historical totals.
 
 ## Data files and fields
 
 All files are UTF-8 (without byte-order mark), comma-separated, quoted where needed, and have one header row. Lists inside a field are separated by semicolons.
 
-**Versioning and updates.** Each file name carries its snapshot date, and the snapshot date is the registry version (for example `2026-10-26`, as in `CITATION.cff`). Corrections to existing entries are made in place, recorded in Git history, and shown by the row's `date_last_verified`. Adding or removing resources creates a new dated file, and earlier files are then left unchanged. There is no fixed release schedule; entries should be re-checked at least once a year and whenever a correction or broken-link report arrives.
+**Versioning and updates.** Each file name carries its snapshot date, and the snapshot date is the registry version (for example `2026-12-30`, as in `CITATION.cff`). Updates, including corrections, are made in a new dated snapshot; earlier dated CSVs are preserved. `date_last_verified` records the latest source check; `verification_level`, `verification_note` and the dated evidence notes record its limits. There is no fixed release schedule; entries should be re-checked at least once a year and whenever a correction or broken-link report arrives.
 
-### `somali_resources_2026-10-26.csv`
+### `somali_resources_2026-12-30.csv`
 
 | Column | Description |
 |---|---|
@@ -150,7 +156,7 @@ All files are UTF-8 (without byte-order mark), comma-separated, quoted where nee
 | `paper_citation` | In-text citation used for the entry in the accompanying paper |
 | `notes` | Caveats, discrepancies between sources, and history |
 
-### `multilingual_resources_2026-10-26.csv`
+### `multilingual_resources_2026-12-30.csv`
 
 Large multilingual resources with Somali components. They are listed for reference and are not counted in the totals above.
 
@@ -166,7 +172,7 @@ Large multilingual resources with Somali components. They are listed for referen
 | `date_last_verified` | Date checked (YYYY-MM-DD) |
 | `notes` | Caveats |
 
-### `watchlist_2026-10-26.csv`
+### `watchlist_2026-12-30.csv`
 
 Items documented somewhere but not counted, kept so that they are not lost or rediscovered from scratch.
 
@@ -188,7 +194,7 @@ Items documented somewhere but not counted, kept so that they are not lost or re
 
 | Value | Meaning |
 |---|---|
-| Open | Downloadable by anyone, including after a log-in or license click-through, and including non-commercial licenses |
+| Open | Downloadable by anyone, including after a log-in or license click-through, and including non-commercial licenses; availability does not itself establish permission to reuse |
 | On request or licensed | Requires approval, a request form, a data-center license, or purchase |
 | Not released | A study without released data, or an artifact announced but not yet available |
 | Not documented | The source does not say how to obtain the resource |
@@ -214,7 +220,7 @@ Items documented somewhere but not counted, kept so that they are not lost or re
 
 **`discovery_phase`:** Main search; Speech follow-up; Somali-language pilot; Final update; Contribution (for entries added later through contributions).
 
-**`language_variety`:** Maxaa Tiri (Standard Somali); Maay; Maxaa Tiri and Maay; Not specified (the source does not say which variety it covers).
+**`language_variety`:** Maxaa Tiri (Standard Somali); Maay; Maxaa Tiri and Maay; Not specified (the source does not establish a matching controlled value; specific source-reported varieties are described in `notes`).
 
 **Placeholders.** `Not reported` means the source was checked and does not state the value. `Not applicable` means the field does not apply. `Not released`, `Not reviewed`, and `Not verified` are used in URL fields when there is nothing to link, when a location was not reviewed, or when no primary source could be confirmed. Values are never guessed.
 
@@ -222,33 +228,31 @@ Items documented somewhere but not counted, kept so that they are not lost or re
 
 The registry separates four kinds of information:
 
-- **Verified facts about the source.** `verification_level` and `verification_note` say what was read and when. "Verified" means that the source states what the entry says. It does not mean that the registry reproduced the result.
+- **Verified facts about the source.** `verification_level` and `verification_note` say what was read and when; partial coverage or source-access failure must not be interpreted as a resource being absent. "Verified" means that the source states what the entry says. It does not mean that the registry reproduced the result.
 - **Reported claims.** `reported_size` and `reported_results` repeat what each source reports. Figures from company or institutional pages are self-reported; check `evidence_type`. Results use different test sets and metrics, so they are not comparable across entries.
-- **Inaccessible resources.** `access_status` and `access_detail` describe access as documented. Access was not tested by downloading every item. Unreachable pages are noted in `notes` or in the watchlist.
+- **Inaccessible resources.** `access_status` and `access_detail` describe access as documented. The December supplemental access ledger records bounded data-file retrieval, four complete small file downloads, eight model-configuration downloads and failed or unattempted artifact requests; no complete model weights or large corpora were downloaded. Unreachable pages are noted in `notes` or in the watchlist.
 - **License certainty.** `license_basis` shows whether the license comes from the provider, only from a paper, only from platform metadata, or is not stated.
 
 ## Known issues
 
-Entries that are unresolved or need care before use, as of the snapshot date:
-
-| Entries | Issue |
+| Entries | Issue after the December refresh |
 |---|---|
-| C2 | Partially verified: the provider's page gives no labels, license, or download link, and no copy was found elsewhere. Contacting the SIMAD AI Institute is the remaining way to resolve it. |
-| G1, R1 | No download location is given in the sources reviewed, and no license is stated. |
-| T2 | Searchable online with accounts on request, but no bulk download and no stated license; the 2016 paper, the 2025 study, and the live platform give different sizes. |
-| M5 | Models can be downloaded, but neither the recipes repository nor the download page states a license. |
-| S7 | The license (CC BY 4.0) is stated only in the paper; the Hugging Face page shows none and requires manual approval. |
-| S9 | Commercial; license terms are provided only with a quote. |
-| L1, C3, M2, P2, S10, S11 | Announced but not yet released. Check the source for a release before relying on these entries. |
-| S5 | The dataset title says 68 hours; its datasheet says about 70 hours. |
+| L1, C3 | SomBERTa model repository is public, but model license is not stated; raw fake-news and toxicity data require a research access request. |
+| S5 | The 68-hour collection spans three parts; individual part duration is not established. The provider now shows request-based research access, with additional use and redistribution restrictions. |
+| S10, M2, P2 | Thiomi-5k provides a public speech/translation subset; full corpora and evaluated checkpoints remain unverified, and the subset license is not separately established. |
+| S7, S9 | AfriVoices requires access approval; its paper's hours are primary-table claims. Appen terms remain commercial and unpublished. |
+| T4, T5, S4, G1, M5, C2, D1 | Direct links, current licensing/access, underlying data or source details could not all be recovered. Earlier documented facts remain qualified in each entry. |
+| R2, X01, X02 | Some public viewers are unavailable; CIRAL data prefix retrieval succeeded, while CC-100 and AfriBERTa rights uncertainties limited testing to metadata. |
+| W11 | A current provider preview describes the Somali STT model; no verified downloadable checkpoint and potential S11 overlap. Not counted separately. |
+| New candidates | Documented leads have been added to the watchlist, pending consistent joint eligibility and duplicate resolution. They do not change the paper's October counts. |
 
 ## Limitations
 
-- **Not comprehensive.** The search was run by one researcher, mainly in English, on mainly international platforms. A small Somali-language pilot showed that the English search undercounts. Arabic-language sources, Somali news sites, and local repositories were not searched systematically, and institutions were not contacted.
-- **Narrow search strings.** The strings did not target named-entity recognition, part-of-speech tagging, parsing, question answering, or summarization, so resources for those tasks are under-represented.
+- **Not comprehensive.** The initial search was run mainly in English by one researcher, followed by consensus screening of registry entries by both authors. The December supplement used logged Somali, Arabic and targeted task queries, including scope-specific sites and citation chaining. It remains a bounded ranked-web search, not comprehensive source coverage; institutions were not contacted.
+- **Narrow search strings.** The original strings did not target several linguistic tasks; the supplemental targeted pass recovered NER, morphology, multimodal QA and long-context retrieval candidates but does not establish exhaustive coverage.
 - **No quality appraisal.** Sizes, licenses, and results are as stated by each source and were not reproduced.
 - **Dated snapshot.** Several self-reported figures changed within weeks. Check `date_last_verified` before relying on an entry.
-- **Access not tested.** Access status reflects documentation, not an actual download.
+- **Bounded access testing.** The December supplement directly verified selected data-file prefixes and complete small public files. File-level retrieval, license rights, historical availability, whole-corpus downloads and inference are separate claims; gated and rights-uncertain resources remain untested or restricted.
 
 ## Using listed resources responsibly
 
@@ -279,9 +283,9 @@ New resources, corrections, and broken-link reports are welcome. See [`CONTRIBUT
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Suggested citation:
 
-> Muad Mohamed Mohamud. (2026). *Somali AI & NLP Resources Registry* (Version 2026-10-26) [Data set]. GitHub. https://github.com/moadjini/somali-ai-nlp-registry
+> Muad Mohamed Mohamud. (2026). *Somali AI & NLP Resources Registry* (Version 2026-12-30) [Data set]. GitHub. https://github.com/moadjini/somali-ai-nlp-registry
 
-The registry accompanies the paper *Mapping the Landscape of Artificial Intelligence and Natural Language Processing Resources for the Somali Language: A Scoping Survey of Datasets, Models, and Research Gaps* by Muad Mohamed Mohamud (2026; unpublished manuscript). Please also cite the original source of any resource you use.
+The registry accompanies the paper *Mapping the Landscape of Artificial Intelligence and Natural Language Processing Resources for the Somali Language: A Scoping Survey of Datasets, Models, and Research Gaps* by Muad Mohamed Mohamud and Sayidali Ahmed Macow (2026; unpublished manuscript). Please also cite the original source of any resource you use. For work reproducing the survey, cite the October snapshot and its exact pinned commit rather than the December refresh.
 
 ## License
 

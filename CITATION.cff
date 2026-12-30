@@ -4,14 +4,15 @@ message: >-
   When you use a listed resource, also cite that resource's own paper or dataset page.
 type: dataset
 title: "Somali AI & NLP Resources Registry"
-version: "2026-10-26"
+version: "2026-12-30"
 abstract: >-
   A registry of publicly documented Somali artificial intelligence and natural
   language processing resources (text corpora, speech datasets, translation
   resources, classification datasets, language models, and evaluation sets).
   It records metadata and links to original sources and does not host
-  third-party datasets or models. The 2026-10-26 snapshot lists 35
-  Somali-focused resources identified in a scoping survey.
+  third-party datasets or models. The 2026-12-30 metadata refresh retains 35
+  Somali-focused entries and the original 2026-10-26 snapshot used in
+  the accompanying scoping survey; new candidate leads are not counted.
 authors:
   # Full name kept as one unit so citation tools do not shorten it to "Mohamud, M. M."
   - name: "Muad Mohamed Mohamud"

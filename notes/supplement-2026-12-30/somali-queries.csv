@@ -1,0 +1,17 @@
+date,platform,batch,query_index,query,returned_occurrences_in_batch,response_length,scope
+2026-12-30,OpenAI web search,1,1,"""Af-Soomaali"" ""xog-ururin"" ""sirdoonka macmalka"" NLP",14,long,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,1,2,"""Af-Soomaali"" ""kayd"" ""qaamuus"" barashada mashiinka GitHub",14,long,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,1,3,"""Af Soomaali"" ""aqoonsiga hadalka"" xogta codka",14,long,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,1,4,"""Af-Soomaali"" ""farsamaynta luqadda"" cilmi baaris",14,long,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,2,1,"""Af-Soomaali"" ""sirdoonka macmalka"" jaamacad NLP",12,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,2,2,"""Af-Soomaali"" ""xogta"" ""codka"" site:simad.edu.so",12,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,2,3,"""Af-Soomaali"" ""xog"" ""tarjumaad"" site:github.com",12,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,2,4,"""Af Soomaali"" ""qaamuus"" ""NLP"" site:github.com",12,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,3,1,"site:snaic.gov.so/so ""Habaynta Luqadda"" ""xog"" cilmi-baaris",3,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,3,2,"site:afsoomaali.com ""Korpuska"" ""erey""",3,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,3,3,"""Af-Soomaaliga"" ""higgaad"" ""GitHub""",3,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,3,4,"""Af-Soomaali"" ""xog-ururin"" ""cod"" site:somast.so",3,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,4,1,"site:afsoomaali.com ""corpus"" ""tokens"" Liban Iyow",16,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,4,2,"site:snaic.gov.so/so/research ""Somali"" ""NLP""",16,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,4,3,"""Af-Soomaali"" ""higgaad"" ""barnaamij"" qaamuus NLP",16,medium,pooled results per batch; per-query counts unavailable
+2026-12-30,OpenAI web search,4,4,"""SOMO AI"" Somali speech dataset Barkhad",16,medium,pooled results per batch; per-query counts unavailable
